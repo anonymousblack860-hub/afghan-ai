@@ -70,12 +70,16 @@ body{background:#0f172a;color:white;height:100dvh;display:flex;overflow:hidden}
 <script>
 function openCreator(){document.getElementById('creatorModal').style.display='flex'}
 function closeCreator(){document.getElementById('creatorModal').style.display='none'}
-function send(){
+async function send(){
   let inp=document.getElementById('input');
   let t=inp.value.trim(); if(!t) return;
   add(t,'user'); inp.value='';
   let load=add('... در حال فکر کردن','ai');
-  setTimeout(()=>{ load.textContent='این جواب تستی است. در نسخه اصلی، این جواب را Groq میده. سوالت بود: '+t; },700);
+  try{
+    let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});
+    let d=await r.json();
+    load.textContent=d.reply;
+  }catch(e){ load.textContent='خطا شد، دوباره کوشش کن.' }
 }
 function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;document.getElementById('messages').appendChild(d);document.getElementById('messages').scrollTop=99999;return d;}
 </script>
