@@ -29,7 +29,7 @@ const server = http.createServer(async (req, res) => {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            model: 'llama-3.3-70b-versatile',
+            model: 'llama-3.1-8b-instant',
             messages: [
               { role: 'system', content: 'تو Afghan AI هستی. ساخته شده توسط نصرت از Nasrat Cyberi در مزار شریف. به دری، پشتو و انگلیسی جواب بده. دوستانه و کوتاه جواب بده.' },
               { role: 'user', content: message }
