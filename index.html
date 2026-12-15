@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afghan AI 🇦🇫</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}
+body{background:#0f172a;color:white;display:flex;height:100vh;overflow:hidden}
+.sidebar{width:270px;background:#020617;padding:16px;display:flex;flex-direction:column;flex-shrink:0}
+.logo{font-size:22px;font-weight:bold;color:#fbbf24;text-align:center}
+.logo span{color:white}
+.premium-btn{background:linear-gradient(45deg,#f59e0b,#fbbf24);color:black;border:none;padding:13px;width:100%;border-radius:12px;font-weight:bold;margin:15px 0;cursor:pointer;font-size:14px}
+.creator{margin-top:auto;background:#1e293b;border:1px solid #fbbf24;border-radius:15px;padding:14px;text-align:center}
+.creator h3{margin:8px 0 4px;font-size:15px}
+.creator p{font-size:12px;color:#94a3b8;line-height:1.6}
+.creator a{color:#fbbf24;text-decoration:none;font-weight:bold;font-size:13px}
+.chat{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{display:none;padding:12px;background:#020617;justify-content:space-between;align-items:center}
+.messages{flex:1;overflow-y:auto;padding:20px}
+.msg{max-width:85%;padding:12px 15px;border-radius:15px;margin:10px 0;line-height:1.8;font-size:15px}
+.user{background:#2563eb;margin-left:auto}
+.ai{background:#1e293b}
+.input-area{display:flex;gap:8px;padding:12px;background:#020617}
+.input-area input{flex:1;padding:13px;border-radius:12px;border:none;outline:none;font-size:15px}
+.input-area button{background:#fbbf24;border:none;padding:0 18px;border-radius:12px;font-weight:bold;cursor:pointer}
+@media(max-width:700px){
+  .sidebar{display:none}
+  .topbar{display:flex}
+  .msg{max-width:95%}
+}
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="logo">🇦🇫 Afghan <span>AI</span></div>
+  <button class="premium-btn" onclick="alert('پریمیوم - 100 افغانی')">👑 پریمیوم شو - 100 افغانی</button>
+  <p style="font-size:13px">📜 تاریخچه چت</p>
+  <div class="creator">
+    <div style="font-size:40px">👨‍💻</div>
+    <h3>ساخته شده توسط نصرت</h3>
+    <p>بنیان‌گذار Nasrat Cyberi<br>مزار شریف، افغانستان 🇦🇫</p>
+    <a href="https://nasratcyberi.anonymousblack860.workers.dev" target="_blank">🌐 nasratcyberi.com</a>
+  </div>
+</div>
+<div class="chat">
+  <div class="topbar">
+    <b>🇦🇫 Afghan AI</b>
+    <button onclick="alert('ساخته شده توسط نصرت - Nasrat Cyberi')" style="background:#fbbf24;border:none;padding:8px 12px;border-radius:10px;font-weight:bold">👨‍💻 سازنده</button>
+  </div>
+  <div class="messages" id="messages">
+    <div class="msg ai">سلام! من Afghan AI هستم 🇦🇫 به دری، پشتو و انگلیسی گپ میزنم. چی کمکت کنم؟</div>
+  </div>
+  <div class="input-area">
+    <input id="input" placeholder="به دری بنویس..." onkeypress="if(event.key==='Enter') send()">
+    <button onclick="send()">ارسال</button>
+  </div>
+</div>
+<script>
+function send(){
+  let inp=document.getElementById('input');
+  let t=inp.value.trim(); if(!t) return;
+  add(t,'user'); inp.value='';
+  let load=add('... در حال فکر کردن','ai');
+  setTimeout(()=>{ load.textContent='این جواب تستی است. در نسخه اصلی، این جواب را Groq میده. سوالت بود: '+t; },700);
+}
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;document.getElementById('messages').appendChild(d);return d;}
+</script>
+</body>
+</html>
