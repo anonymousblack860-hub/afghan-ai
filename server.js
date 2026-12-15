@@ -2,15 +2,52 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') { res.writeHead(200); res.end(); return; }
+
   if (req.url === '/' || req.url === '/index.html') {
     let html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
     res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'});
     res.end(html);
-  } else {
-    res.writeHead(404);
-    res.end('Not found');
+    return;
   }
+
+  if (req.url === '/api/chat' && req.method === 'POST') {
+    let body = '';
+    req.on('data', c => body += c);
+    req.on('end', async () => {
+      try {
+        let { message } = JSON.parse(body);
+        let r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + process.env.GROQ_API_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            model: 'llama-3.3-70b-versatile',
+            messages: [
+              { role: 'system', content: 'تو Afghan AI هستی. ساخته شده توسط نصرت از Nasrat Cyberi در مزار شریف. به دری، پشتو و انگلیسی جواب بده. دوستانه و کوتاه جواب بده.' },
+              { role: 'user', content: message }
+            ]
+          })
+        });
+        let data = await r.json();
+        let reply = data.choices[0].message.content;
+        res.writeHead(200, {'Content-Type': 'application/json'});
+        res.end(JSON.stringify({ reply }));
+      } catch(e) {
+        res.writeHead(500, {'Content-Type': 'application/json'});
+        res.end(JSON.stringify({ reply: 'خطا شد، دوباره کوشش کن.' }));
+      }
+    });
+    return;
+  }
+  res.writeHead(404); res.end('Not found');
 });
 
 const PORT = process.env.PORT || 10000;
