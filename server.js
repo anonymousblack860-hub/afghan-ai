@@ -1,36 +1,17 @@
-// در ترمینال: npm install express
-const express = require('express');
-const app = express();
-app.use(express.json());
-app.use(express.static('.'));
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
 
-// ⚠️ کلید را اینجا نمی‌نویسیم!
-// در هاستینگ، در بخش Environment Variables میزنی:
-// GROQ_API_KEY = کلید خودت
-const GROQ_KEY = process.env.GROQ_API_KEY;
-
-app.post('/api/chat', async (req, res) => {
-  const { message } = req.body;
-
-  // اینجا چک پریمیوم در سرور است، نه در گوشی کاربر
-  // اگر کاربر هک کنه، سرور باور نمیکنه
-
-  let r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${GROQ_KEY}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      model: 'llama-3.3-70b-versatile',
-      messages: [
-        { role: 'system', content: 'تو Afghan AI هستی. به زبان دری جواب بده، دوستانه و ساده. اگر کاربر پشتو یا انگلیسی گفت، به همو زبان جواب بده.' },
-        { role: 'user', content: message }
-      ]
-    })
-  });
-  let data = await r.json();
-  res.json({ reply: data.choices[0].message.content });
+const server = http.createServer((req, res) => {
+  if (req.url === '/' || req.url === '/index.html') {
+    let html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+    res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'});
+    res.end(html);
+  } else {
+    res.writeHead(404);
+    res.end('Not found');
+  }
 });
 
-app.listen(3000, () => console.log('Afghan AI روشن شد 🇦🇫'));
+const PORT = process.env.PORT || 10000;
+server.listen(PORT, () => console.log('Running on ' + PORT));
