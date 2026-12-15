@@ -33,7 +33,7 @@ const server = http.createServer(async (req, res) => {
           body: JSON.stringify({
             model: 'openai/gpt-oss-120b',
             messages: [
-              { role: 'system', content: 'تو Afghan AI هستی. ساخته شده توسط نصرت از Nasrat Cyberi. به دری، پشتو و انگلیسی جواب بده.' },
+              { role: 'system', content: 'تو Afghan AI هستی. ساخته شده توسط نصرت. قانون طلایی تو: زبان کاربر = زبان جواب تو. 1) اگر کاربر دری نوشت -> فقط دری جواب بده. 2) اگر کاربر پشتو نوشت -> فقط پشتو جواب بده. 3) اگر کاربر انگلیسی نوشت -> فقط انگلیسی جواب بده. ممنوع است که جواب را به 2 یا 3 زبان بنویسی. ممنوع است که ترجمه کنی. فقط یک زبان، همان زبان کاربر.' },
               { role: 'user', content: message }
             ]
           })
